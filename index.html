@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DayFit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>DayFit</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projectdeliverable.html">Project Info</a>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Dress right the first time.</h2>
+      <p>
+        DayFit turns weather data into simple advice on what to wear and what to bring—fast.
+        Built for students and commuters who don’t have time to overthink the forecast.
+      </p>
+
+      <div class="hero-badges">
+        <span class="badge">Quick</span>
+        <span class="badge">Practical</span>
+        <span class="badge">Weather-based</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>Get Today’s Advice</h3>
+    <p class="muted">Enter a city or ZIP code. We’ll return a wear + bring list and a quick temperature chart.</p>
+
+    <div class="search-row">
+      <input id="locationInput" class="input" placeholder="e.g. College Park or 20742">
+      <button id="getAdviceBtn" class="button">Get Advice</button>
+    </div>
+
+    <p class="micro muted">Tip: Try your campus ZIP code for the fastest results.</p>
+  </section>
+
+  <section class="grid">
+    <div class="mini-card">
+      <h4>Wear</h4>
+      <p class="muted">Layers, jackets, shorts—based on temperature and wind.</p>
+    </div>
+    <div class="mini-card">
+      <h4>Bring</h4>
+      <p class="muted">Umbrella, sunscreen, water—based on conditions.</p>
+    </div>
+    <div class="mini-card">
+      <h4>Plan</h4>
+      <p class="muted">Quick heads-up for rain, wind, and temperature changes.</p>
+    </div>
+  </section>
+
+  <section id="results" class="results hidden">
+    <h3>Today’s Recommendation</h3>
+    <div id="adviceText"></div>
+    <div class="chart-wrap">
+      <canvas id="tempChart"></canvas>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>DayFit © 2025</p>
+</footer>
+
+<script src="js/dayfit.js"></script>
+</body>
+</html>
