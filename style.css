@@ -1,11 +1,11 @@
-/* ===== Reset ===== */
+/*  Reset*/
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* ===== Base ===== */
+/*  Base  */
 body {
   font-family: Arial, Helvetica, sans-serif;
   background-color: #f4f6f8;
@@ -13,14 +13,14 @@ body {
   line-height: 1.6;
 }
 
-/* ===== Layout ===== */
+/* Layout  */
 .container {
   max-width: 900px;
   margin: 0 auto;
   padding: 2rem 1.5rem;
 }
 
-/* ===== Header / Nav ===== */
+/*  Header / Nav  */
 header {
   background-color: #1f2933;
   color: white;
@@ -45,7 +45,7 @@ nav a:hover {
   text-decoration: underline;
 }
 
-/* ===== Sections ===== */
+/*  Section */
 section {
   margin-bottom: 2rem;
 }
@@ -60,7 +60,7 @@ p {
   color: #444;
 }
 
-/* ===== Search ===== */
+/*Search bar */
 .search label {
   display: block;
   margin-bottom: 0.5rem;
@@ -90,7 +90,7 @@ p {
   background-color: #1d4ed8;
 }
 
-/* ===== Results ===== */
+/*  Results */
 .results {
   margin-top: 2rem;
   padding: 1.5rem;
@@ -103,7 +103,7 @@ p {
   display: none;
 }
 
-/* ===== Footer ===== */
+/*  Footer  */
 footer {
   margin-top: 3rem;
   padding: 1rem;
@@ -112,7 +112,7 @@ footer {
   font-size: 0.9rem;
   color: #555;
 }
-/* ===== Home/About polish ===== */
+/*  Home  */
 .hero {
   background: linear-gradient(135deg, #1f2933, #0b1220);
   color: white;
