@@ -13,9 +13,7 @@ function showResults() {
 
 function showError(message) {
   showResults();
-  adviceTextDiv.innerHTML = `
-    <p><strong>Error:</strong> ${message}</p>
-  `;
+  adviceTextDiv.innerHTML = `<p><strong>Error:</strong> ${message}</p>`;
   if (tempChartInstance) {
     tempChartInstance.destroy();
     tempChartInstance = null;
@@ -29,19 +27,19 @@ function renderTempChart(labels, temps) {
     type: "line",
     data: {
       labels,
-      datasets: [{
-        label: "Temperature (°F)",
-        data: temps,
-        tension: 0.25
-      }]
+      datasets: [
+        {
+          label: "Temperature (°F)",
+          data: temps,
+          tension: 0.25
+        }
+      ]
     },
     options: {
       responsive: true,
       scales: {
         y: {
-          ticks: {
-            callback: v => `${v}°`
-          }
+          ticks: { callback: (v) => `${v}°` }
         }
       }
     }
@@ -50,7 +48,7 @@ function renderTempChart(labels, temps) {
 
 async function getAdvice(query) {
   const res = await fetch(`/api/dayfit?query=${encodeURIComponent(query)}`);
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
     throw new Error(data.error || "Failed to fetch data");
@@ -77,23 +75,25 @@ getAdviceBtn.addEventListener("click", async () => {
       <p><strong>Summary:</strong> ${data.summary}</p>
 
       <h4>Wear</h4>
-      <ul>${data.wear.map(i => `<li>${i}</li>`).join("")}</ul>
+      <ul>${data.wear.map((i) => `<li>${i}</li>`).join("")}</ul>
 
       <h4>Bring</h4>
-      <ul>${data.bring.map(i => `<li>${i}</li>`).join("")}</ul>
+      <ul>${data.bring.map((i) => `<li>${i}</li>`).join("")}</ul>
 
-      ${data.alerts.length
-        ? `<h4>Alerts</h4><ul>${data.alerts.map(a => `<li>${a}</li>`).join("")}</ul>`
-        : ""}
+      ${
+        data.alerts?.length
+          ? `<h4>Alerts</h4><ul>${data.alerts.map((a) => `<li>${a}</li>`).join("")}</ul>`
+          : ""
+      }
     `;
 
     renderTempChart(data.chart.labels, data.chart.temps);
   } catch (err) {
-    showError("Could not load weather advice. Try a different location.");
+    showError(err.message || "Could not load weather advice. Try a different location.");
     console.error(err);
   }
 });
 
-locationInput.addEventListener("keydown", e => {
+locationInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") getAdviceBtn.click();
 });
