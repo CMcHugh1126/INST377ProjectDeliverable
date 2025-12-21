@@ -13,7 +13,6 @@ function buildAdvice({ tempF, precip, windMph, humidity, uvIndex, description })
   else if (tempF <= 75) wear.push("T-shirt or light layers");
   else wear.push("Light, breathable clothing");
 
-  // Weatherstack precip is typically mm (when present). Use a small threshold.
   if (Number(precip) >= 0.5) {
     bring.push("Umbrella");
     alerts.push("Rain possible");
@@ -45,7 +44,6 @@ async function fetchCurrent(query, key) {
   const r = await fetch(url);
   const data = await r.json();
 
-  // Weatherstack often returns { success:false, error:{...} }
   if (data?.success === false || data?.error) {
     return { ok: false, data };
   }
@@ -55,7 +53,6 @@ async function fetchCurrent(query, key) {
 function queryVariants(query) {
   const variants = [query];
 
-  // If 5-digit ZIP, try a couple more explicit strings
   if (/^\d{5}$/.test(query)) {
     variants.push(`${query}, United States`);
     variants.push(`${query}, USA`);
@@ -135,4 +132,3 @@ module.exports = async (req, res) => {
     return res.status(500).json({ error: "Server error", details: String(err) });
   }
 };
-//test

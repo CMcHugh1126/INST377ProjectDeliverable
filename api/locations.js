@@ -16,7 +16,6 @@ module.exports = async (req, res) => {
   try {
     const supabase = getSupabase();
 
-    // GET: return latest saved locations
     if (req.method === "GET") {
       const { data, error } = await supabase
         .from("locations")
@@ -33,7 +32,7 @@ module.exports = async (req, res) => {
       return res.end(JSON.stringify({ locations: data || [] }));
     }
 
-    // POST: save a location
+    
     if (req.method === "POST") {
       let body = "";
       await new Promise((resolve) => {
@@ -77,4 +76,3 @@ module.exports = async (req, res) => {
     return res.end(JSON.stringify({ error: String(err.message || err) }));
   }
 };
-//test
