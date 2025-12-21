@@ -4,6 +4,7 @@ const getAdviceBtn = document.getElementById("getAdviceBtn");
 const resultsSection = document.getElementById("results");
 const adviceTextDiv = document.getElementById("adviceText");
 const chartCanvas = document.getElementById("tempChart");
+const recentList = document.getElementById("recentList");
 
 let tempChartInstance = null;
 
@@ -31,29 +32,62 @@ function renderTempChart(labels, temps) {
         {
           label: "Temperature (°F)",
           data: temps,
-          tension: 0.25
-        }
-      ]
+          tension: 0.25,
+        },
+      ],
     },
     options: {
       responsive: true,
       scales: {
         y: {
-          ticks: { callback: (v) => `${v}°` }
-        }
-      }
-    }
+          ticks: { callback: (v) => `${v}°` },
+        },
+      },
+    },
   });
 }
 
 async function getAdvice(query) {
   const res = await fetch(`/api/dayfit?query=${encodeURIComponent(query)}`);
   const data = await res.json().catch(() => ({}));
-
-  if (!res.ok) {
-    throw new Error(data.error || "Failed to fetch data");
-  }
+  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
   return data;
+}
+
+// Fetch #2: save query to Supabase
+async function saveLocation(query) {
+  const res = await fetch("/api/location", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Save failed (${res.status})`);
+  return data;
+}
+
+// Fetch #3: load recent queries from Supabase
+async function loadRecent() {
+  if (!recentList) return;
+
+  const res = await fetch("/api/location");
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) return;
+
+  const locations = data.locations || [];
+  recentList.innerHTML = locations
+    .map(
+      (l) =>
+        `<li><button class="link-btn" data-q="${String(l.query).replace(/"/g, "&quot;")}">${l.query}</button></li>`
+    )
+    .join("");
+
+  recentList.querySelectorAll("button[data-q]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      locationInput.value = btn.getAttribute("data-q") || "";
+      getAdviceBtn.click();
+    });
+  });
 }
 
 getAdviceBtn.addEventListener("click", async () => {
@@ -69,6 +103,9 @@ getAdviceBtn.addEventListener("click", async () => {
 
   try {
     const data = await getAdvice(query);
+
+    // Save successful searches (doesn't block showing advice)
+    saveLocation(query).then(loadRecent).catch(() => {});
 
     adviceTextDiv.innerHTML = `
       <p><strong>Location:</strong> ${data.locationName}</p>
@@ -97,3 +134,6 @@ getAdviceBtn.addEventListener("click", async () => {
 locationInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") getAdviceBtn.click();
 });
+
+// Load recent searches on page load
+loadRecent();
