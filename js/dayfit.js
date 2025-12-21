@@ -137,3 +137,5 @@ locationInput.addEventListener("keydown", (e) => {
 
 // Load recent searches on page load
 loadRecent();
+
+// test
